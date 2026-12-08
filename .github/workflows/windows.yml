@@ -1,0 +1,25 @@
+name: Build Windows Desktop
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Verify and build portable release
+        shell: pwsh
+        run: ./build.ps1 -Portable
+      - name: Upload portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: TranslateArena-Windows-x64-Portable
+          path: dist/TranslateArena-Windows-x64-Portable.zip
+          if-no-files-found: error
